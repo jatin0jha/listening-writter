@@ -1,0 +1,9 @@
+{
+  "identifier": "default",
+  "description": "Default permissions for v2SRT",
+  "windows": ["main"],
+  "permissions": [
+    "core:default",
+    "dialog:default"
+  ]
+}

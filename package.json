@@ -1,0 +1,30 @@
+{
+  "name": "v2srt",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Local desktop app: transcribe audio/video to SRT with Whisper (whisper.cpp), optional translation via Ollama. Tauri v2, Rust, vanilla web UI — all processing stays on your machine.",
+  "keywords": [
+    "subtitles",
+    "srt",
+    "whisper",
+    "transcription",
+    "tauri",
+    "ollama",
+    "translation",
+    "local-first"
+  ],
+  "homepage": "https://github.com/jatin0jha/listening-writter#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/jatin0jha/listening-writter.git"
+  },
+  "bugs": {
+    "url": "https://github.com/jatin0jha/listening-writter/issues"
+  },
+  "scripts": {
+    "tauri": "tauri"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}

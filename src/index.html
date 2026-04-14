@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>v2SRT - Local Subtitle Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div id="app">
+      <header>
+        <div class="header-brand">
+          <img class="header-logo" src="icon.png" alt="v2SRT" />
+          <h1>v2SRT</h1>
+        </div>
+        <p class="subtitle">Fully Local Subtitle Generator</p>
+        <div id="status-bar">
+          <span id="ollama-status" class="status-badge offline">Ollama: Checking...</span>
+          <span id="ffmpeg-status" class="status-badge online">FFmpeg: Bundled</span>
+        </div>
+      </header>
+
+      <main>
+        <!-- File Selection -->
+        <section class="card" id="file-section">
+          <div id="drop-zone" tabindex="0" role="button" aria-label="Select media file">
+            <div class="drop-icon">
+              <svg xmlns="http://www.w3.org/2000/svg" width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="17 8 12 3 7 8" />
+                <line x1="12" y1="3" x2="12" y2="15" />
+              </svg>
+            </div>
+            <p class="drop-title">Select a media file</p>
+            <p class="drop-hint">Supports: MP4, MKV, AVI, WebM, MOV, MP3, WAV, FLAC, OGG, M4A</p>
+          </div>
+          <div id="file-info" class="hidden">
+            <span id="file-name"></span>
+            <button id="clear-file" class="btn-icon" title="Remove file">&times;</button>
+          </div>
+        </section>
+
+        <!-- Settings -->
+        <section class="card" id="settings-section">
+          <h2>Settings</h2>
+          <div class="settings-grid">
+            <div class="setting-group">
+              <label for="whisper-model">Whisper Model</label>
+              <div class="model-row">
+                <select id="whisper-model">
+                  <option value="" disabled>Loading...</option>
+                </select>
+                <button id="download-model-btn" class="btn-small" disabled>Download</button>
+              </div>
+              <div id="model-download-progress" class="hidden">
+                <div class="mini-progress"><div class="mini-progress-fill"></div></div>
+                <span class="mini-progress-text"></span>
+              </div>
+            </div>
+
+            <div class="setting-group">
+              <label for="source-language">Source Language</label>
+              <select id="source-language">
+                <option value="auto">Auto-detect</option>
+                <option value="en">English</option>
+                <option value="es">Spanish</option>
+                <option value="fr">French</option>
+                <option value="de">German</option>
+                <option value="it">Italian</option>
+                <option value="pt">Portuguese</option>
+                <option value="ru">Russian</option>
+                <option value="zh">Chinese</option>
+                <option value="ja">Japanese</option>
+                <option value="ko">Korean</option>
+                <option value="ar">Arabic</option>
+                <option value="hi">Hindi</option>
+                <option value="nl">Dutch</option>
+                <option value="pl">Polish</option>
+                <option value="tr">Turkish</option>
+                <option value="sv">Swedish</option>
+                <option value="da">Danish</option>
+                <option value="fi">Finnish</option>
+                <option value="no">Norwegian</option>
+                <option value="uk">Ukrainian</option>
+                <option value="th">Thai</option>
+                <option value="vi">Vietnamese</option>
+                <option value="id">Indonesian</option>
+                <option value="ms">Malay</option>
+                <option value="he">Hebrew</option>
+              </select>
+            </div>
+
+            <div class="setting-group">
+              <label for="target-language">Translate To</label>
+              <select id="target-language">
+                <option value="">None (transcription only)</option>
+                <option value="en">English</option>
+                <option value="es">Spanish</option>
+                <option value="fr">French</option>
+                <option value="de">German</option>
+                <option value="it">Italian</option>
+                <option value="pt">Portuguese</option>
+                <option value="ru">Russian</option>
+                <option value="zh">Chinese</option>
+                <option value="ja">Japanese</option>
+                <option value="ko">Korean</option>
+                <option value="ar">Arabic</option>
+                <option value="hi">Hindi</option>
+                <option value="nl">Dutch</option>
+                <option value="pl">Polish</option>
+                <option value="tr">Turkish</option>
+                <option value="sv">Swedish</option>
+                <option value="da">Danish</option>
+                <option value="fi">Finnish</option>
+                <option value="no">Norwegian</option>
+                <option value="uk">Ukrainian</option>
+                <option value="th">Thai</option>
+                <option value="vi">Vietnamese</option>
+                <option value="id">Indonesian</option>
+                <option value="ms">Malay</option>
+                <option value="he">Hebrew</option>
+              </select>
+            </div>
+
+            <div class="setting-group" id="ollama-model-group">
+              <label for="ollama-model">Ollama Model (for translation)</label>
+              <select id="ollama-model">
+                <option value="" disabled>No models found</option>
+              </select>
+            </div>
+          </div>
+        </section>
+
+        <!-- Actions -->
+        <section class="actions">
+          <button id="start-btn" class="btn-primary" disabled>
+            <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 3 19 12 5 21 5 3" />
+            </svg>
+            Generate Subtitles
+          </button>
+        </section>
+
+        <!-- Progress -->
+        <section class="card hidden" id="progress-section">
+          <h2>Progress</h2>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <p class="progress-text" id="progress-text">Waiting...</p>
+        </section>
+
+        <!-- Preview -->
+        <section class="card hidden" id="preview-section">
+          <div class="preview-header">
+            <h2>SRT Preview</h2>
+            <span id="segment-count" class="badge"></span>
+          </div>
+          <pre id="srt-preview" class="srt-preview"></pre>
+          <div class="preview-actions">
+            <button id="copy-btn" class="btn-secondary">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="vertical-align: -2px; margin-right: 4px;">
+                <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              Copy to Clipboard
+            </button>
+            <button id="export-btn" class="btn-primary">
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                <polyline points="7 10 12 15 17 10" />
+                <line x1="12" y1="15" x2="12" y2="3" />
+              </svg>
+              Export SRT
+            </button>
+          </div>
+        </section>
+      </main>
+
+      <footer>
+        <p>v2SRT &mdash; Everything runs locally. No data leaves your machine.</p>
+      </footer>
+    </div>
+
+    <script src="app.js"></script>
+  </body>
+</html>
