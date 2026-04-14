@@ -2,7 +2,7 @@
   "name": "v2srt",
   "version": "0.1.0",
   "private": true,
-  "description": "Local desktop app: transcribe audio/video to SRT with Whisper (whisper.cpp), optional translation via Ollama. Tauri v2, Rust, vanilla web UI — all processing stays on your machine.",
+  "description": "Local desktop app: transcribe audio/video to SRT with Whisper (whisper.cpp), optional translation via Ollama. Tauri v2, Rust, vanilla web UI.",
   "keywords": [
     "subtitles",
     "srt",

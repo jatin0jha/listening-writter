@@ -2,7 +2,7 @@
 name = "v2srt"
 version = "0.1.0"
 edition = "2021"
-description = "Local subtitle generator: Whisper transcription + optional Ollama translation (Tauri desktop app)."
+description = "Local subtitle generator: Whisper transcription with optional Ollama translation (Tauri desktop app)."
 repository = "https://github.com/jatin0jha/listening-writter"
 keywords = ["subtitles", "whisper", "tauri", "srt", "ollama"]
 categories = ["multimedia"]
