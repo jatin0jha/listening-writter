@@ -1,15 +1,15 @@
 # v2SRT - Local Subtitle Generator
 
-A fully local desktop application that transcribes audio/video to SRT subtitle files using Whisper, with optional translation via Ollama. Everything runs on your machine -- no data leaves your computer.
+A fully local desktop application that transcribes audio/video to SRT subtitle files using Whisper, with optional translation via Ollama. Everything runs on your machine - no data leaves your computer.
 
 ## Features
 
-- **Local Transcription** -- Uses whisper.cpp (via whisper-rs) to transcribe audio with accurate timestamps
-- **Local Translation** -- Translates subtitles using Ollama with context-aware batching
-- **Video/Audio Support** -- Handles MP4, MKV, AVI, WebM, MOV, MP3, WAV, FLAC, OGG, M4A
-- **SRT Export** -- Generates properly formatted SRT files
-- **Model Management** -- Download and manage Whisper models (tiny to large) from the app
-- **Dark UI** -- Clean, modern interface built with vanilla HTML/CSS/JS
+- **Local Transcription** - Uses whisper.cpp (via whisper-rs) to transcribe audio with accurate timestamps
+- **Local Translation** - Translates subtitles using Ollama with context-aware batching
+- **Video/Audio Support** - Handles MP4, MKV, AVI, WebM, MOV, MP3, WAV, FLAC, OGG, M4A
+- **SRT Export** - Generates properly formatted SRT files
+- **Model Management** - Download and manage Whisper models (tiny to large) from the app
+- **Dark UI** - Clean, modern interface built with vanilla HTML/CSS/JS
 
 ## Prerequisites
 
@@ -36,10 +36,10 @@ On first build, FFmpeg will be automatically downloaded by the `ffmpeg-sidecar` 
 ## How It Works
 
 1. **Select a media file** (video or audio)
-2. **Choose a Whisper model** (download one if needed -- `base` is a good starting point)
+2. **Choose a Whisper model** (download one if needed - `base` is a good starting point)
 3. **Set source language** (or leave as auto-detect)
 4. **Optionally set a target language** for translation (requires Ollama running locally)
-5. **Click Generate** -- the app extracts audio via FFmpeg, transcribes with Whisper, optionally translates with Ollama
+5. **Click Generate** - the app extracts audio via FFmpeg, transcribes with Whisper, optionally translates with Ollama
 6. **Export** the generated SRT file
 
 ## Architecture
